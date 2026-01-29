@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      background: radial-gradient(circle at top, #fff3ee, #f7e9e3 55%, #f3d8d0);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      overflow:auto; /* ✅ allow scroll */
+      color:#5a3e36;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 16px;
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) translateX(0); }
+      to { transform: translateY(-120vh) translateX(40px); }
+    }
+
+    .card{
+      position: relative;
+      z-index: 1;
+      width:100%;
+      max-width:520px;
+      background: rgba(255,255,255,0.80);
+      border: 1px solid rgba(255,255,255,0.55);
+      padding:44px 26px;
+      border-radius:26px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.12);
+      text-align:center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transform: translateY(10px);
+      animation: cardIn 1.2s ease forwards;
+
+      /* ✅ makes it perfect on phone, and prevents "stops there" */
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @keyframes cardIn {
+      to { transform: translateY(0); }
+    }
+
+    h1{
+      font-family:'Playfair Display', serif;
+      font-weight:600;
+      margin:0 0 18px 0;
+      letter-spacing:0.3px;
+      font-size: 30px;
+    }
+
+    .sub{
+      font-family:'Montserrat', sans-serif;
+      font-weight:300;
+      margin-bottom: 22px;
+      opacity:0.9;
+    }
+
+    button{
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #d6a4a4, #c48b8b);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(196,139,139,0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family:'Montserrat', sans-serif;
+    }
+    button:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(196,139,139,0.45);
+    }
+
+    .countdown{
+      display:none;
+      margin-top:22px;
+      font-family:'Playfair Display', serif;
+      font-size: 48px;
+      letter-spacing: 2px;
+      opacity:0;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .hint{
+      margin-top:10px;
+      font-family:'Montserrat', sans-serif;
+      font-size: 13px;
+      opacity:0.75;
+      display:none;
+    }
+
+    @keyframes fadeIn { to { opacity:1; } }
+
+    .lyrics{
+      display:none;
+      margin-top: 14px;
+      text-align:center;
+    }
+
+    .line{
+      font-family:'Montserrat', sans-serif;
+      font-size: 15px;
+      line-height: 1.9;
+      opacity:0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      margin: 10px 0;
+    }
+    .line.show{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .ring{
+      display:none;
+      margin-top: 18px;
+      opacity:0;
+      transform: scale(0.97);
+      animation: ringIn 1.2s ease forwards;
+      padding-bottom: 20px; /* ✅ extra space at bottom */
+    }
+    @keyframes ringIn{
+      to { opacity:1; transform: scale(1); }
+    }
+
+    .ring img{
+      width: 240px;
+      max-width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.16);
+      margin-bottom: 12px;
+    }
+
+    .glow{
+      filter: drop-shadow(0 0 18px rgba(214,164,164,0.65));
+    }
+
+    /* small music badge */
+    .musicBadge{
+      display:none;
+      margin-top: 14px;
+      font-family:'Montserrat', sans-serif;
+      font-size: 12px;
+      opacity:0.75;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating hearts -->
+  <div class="heart" style="left:10%; animation-duration:14s;">🤍</div>
+  <div class="heart" style="left:30%; animation-duration:18s;">💗</div>
+  <div class="heart" style="left:55%; animation-duration:16s;">🤍</div>
+  <div class="heart" style="left:75%; animation-duration:20s;">💗</div>
+  <div class="heart" style="left:90%; animation-duration:15s;">🤍</div>
+
+  <div class="card" id="card">
+    <h1>Happy 7 Monthsary, Sayang 🤍</h1>
+    <div class="sub">A little surprise… just for you.</div>
+
+    <button id="btn" onclick="startCountdown()">I have something for you</button>
+
+    <div class="countdown" id="countdown">3</div>
+    <div class="hint" id="hint">Close your eyes for a second… then open 🤍</div>
+
+    <div class="musicBadge" id="musicBadge">♪ music box playing…</div>
+
+    <!-- Lyrics-style message -->
+    <div class="lyrics" id="lyrics">
+      <div class="line">Today marks <b>7 beautiful months</b> of us.</div>
+      <div class="line">And I’m so grateful for every moment together.</div>
+      <div class="line">I’m hoping, wishing, and believing…</div>
+      <div class="line">…that we’ll have many, many more months,</div>
+      <div class="line">and a lifetime, side by side.</div>
+      <div class="line">I’m so certain about you.</div>
+      <div class="line">Certain enough to take this step…</div>
+      <div class="line"><b>and ask you to be engaged with me.</b></div>
+    </div>
+
+    <div class="ring" id="ring">
+      <!-- ✅ FIXED filename -->
+      <img class="glow" src="ring.jpg" alt="Our Ring">
+
+      <div class="lyrics" style="display:block;">
+        <div class="line">This is my ring reveal for you, my love.</div>
+        <div class="line">I hope you like it 🤍</div>
+        <div class="line">And I already know…</div>
+        <div class="line"><b>it will shine even brighter on your beautiful fingers.</b></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="music" loop>
+    <!-- ✅ FIXED filename -->
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let count = 3;
+
+    function startCountdown() {
+      document.getElementById("btn").style.display = "none";
+      const cd = document.getElementById("countdown");
+      const hint = document.getElementById("hint");
+      const badge = document.getElementById("musicBadge");
+      cd.style.display = "block";
+
+      // Start music when countdown starts
+      const music = document.getElementById("music");
+      music.volume = 0.6;
+      music.play().then(() => {
+        badge.style.display = "block";
+      }).catch(() => {
+        badge.style.display = "block";
+        badge.textContent = "♪ tap again if music doesn’t start";
+      });
+
+      const timer = setInterval(() => {
+        cd.textContent = count;
+        count--;
+
+        if (count === 1) hint.style.display = "block";
+
+        if (count < 0) {
+          clearInterval(timer);
+          cd.style.display = "none";
+          hint.style.display = "none";
+          showLyricsThenRing();
+        }
+      }, 1000);
+    }
+
+    function showLyricsThenRing() {
+      const lyrics = document.getElementById("lyrics");
+      const card = document.getElementById("card");
+      lyrics.style.display = "block";
+
+      const lines = lyrics.querySelectorAll(".line");
+      lines.forEach((line, i) => {
+        setTimeout(() => {
+          line.classList.add("show");
+          card.scrollTop = card.scrollHeight; // ✅ auto-scroll as lines appear
+        }, i * 900);
+      });
+
+      // after lyrics finish, reveal ring
+      const totalTime = lines.length * 900 + 800;
+      setTimeout(() => {
+        const ring = document.getElementById("ring");
+        ring.style.display = "block";
+
+        const ringLines = ring.querySelectorAll(".line");
+        ringLines.forEach((line, i) => {
+          setTimeout(() => {
+            line.classList.add("show");
+            card.scrollTop = card.scrollHeight; // ✅ auto-scroll to ring + final lines
+          }, i * 900);
+        });
+
+        // extra final scroll
+        setTimeout(() => card.scrollTop = card.scrollHeight, ringLines.length * 900 + 400);
+      }, totalTime);
+    }
+  </script>
+
+</body>
+</html>
