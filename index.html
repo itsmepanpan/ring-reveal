@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>For You 🤍</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
       align-items:center;
       justify-content:center;
       padding:20px;
-      overflow:auto; /* ✅ allow scroll */
+      overflow:auto;
       color:#5a3e36;
       -webkit-overflow-scrolling: touch;
     }
@@ -54,14 +54,11 @@
       transform: translateY(10px);
       animation: cardIn 1.2s ease forwards;
 
-      /* ✅ makes it perfect on phone, and prevents "stops there" */
       max-height: 90vh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
-    @keyframes cardIn {
-      to { transform: translateY(0); }
-    }
+    @keyframes cardIn { to { transform: translateY(0); } }
 
     h1{
       font-family:'Playfair Display', serif;
@@ -104,6 +101,7 @@
       opacity:0;
       animation: fadeIn 0.6s ease forwards;
     }
+    @keyframes fadeIn { to { opacity:1; } }
 
     .hint{
       margin-top:10px;
@@ -112,8 +110,6 @@
       opacity:0.75;
       display:none;
     }
-
-    @keyframes fadeIn { to { opacity:1; } }
 
     .lyrics{
       display:none;
@@ -141,11 +137,9 @@
       opacity:0;
       transform: scale(0.97);
       animation: ringIn 1.2s ease forwards;
-      padding-bottom: 20px; /* ✅ extra space at bottom */
+      padding-bottom: 20px;
     }
-    @keyframes ringIn{
-      to { opacity:1; transform: scale(1); }
-    }
+    @keyframes ringIn{ to { opacity:1; transform: scale(1); } }
 
     .ring img{
       width: 240px;
@@ -159,24 +153,190 @@
       filter: drop-shadow(0 0 18px rgba(214,164,164,0.65));
     }
 
-    /* small music badge */
-    .musicBadge{
+    /* ===== Vintage Wooden Music Box ===== */
+    .musicBoxWrap{
       display:none;
-      margin-top: 14px;
+      margin-top: 18px;
+      text-align:center;
+    }
+
+    .musicText{
       font-family:'Montserrat', sans-serif;
       font-size: 12px;
       opacity:0.75;
+      margin-top:10px;
+      letter-spacing:0.4px;
+    }
+
+    .musicBox{
+      width: 130px;
+      height: 95px;
+      margin: 0 auto;
+      position: relative;
+      transform: translateY(8px) scale(0.97);
+      opacity: 0;
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .musicBox.on{
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .musicBox .base{
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      height:62px;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, #3e2618, #6b4026 50%, #2d1a11);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,0.15),
+        inset 0 -10px 18px rgba(0,0,0,0.45),
+        0 18px 40px rgba(0,0,0,0.45);
+    }
+
+
+    .musicBox .lid{
+      position:absolute;
+      left:8px;
+      right:8px;
+      top:16px;
+      height:28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,236,200,0.55), rgba(255,215,130,0.35));
+      border: 1px solid rgba(255,215,130,0.45);
+      transform-origin: left center;
+      transform: rotateZ(0deg);
+      transition: transform 0.7s ease;
+    }
+
+    .musicBox .lid{
+      position:absolute;
+      left:6px;
+      right:6px;
+      top:14px;
+      height:28px;
+      border-radius: 12px;
+      background: linear-gradient(
+        135deg,
+        rgba(255,240,200,0.85),
+        rgba(220,180,110,0.55)
+      );
+      border: 1px solid rgba(200,160,90,0.6);
+      transform-origin: left center;
+      transform: rotateZ(0deg);
+      transition: transform 0.7s ease;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+
+
+    .musicBox .roller{
+      position:absolute;
+      left:20px;
+      bottom:22px;
+      width:58px;
+      height:18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f5d27a, #d4af37);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.6);
+      overflow:hidden;
+    }
+
+    .musicBox .dot{
+      position:absolute;
+      width:4px; height:4px;
+      border-radius:50%;
+      background: #fff3c4;
+    }
+    .musicBox .dot:nth-child(1){left:6px; top:5px;}
+    .musicBox .dot:nth-child(2){left:16px; top:11px;}
+    .musicBox .dot:nth-child(3){left:26px; top:6px;}
+    .musicBox .dot:nth-child(4){left:36px; top:11px;}
+    .musicBox .dot:nth-child(5){left:46px; top:6px;}
+    .musicBox .dot:nth-child(6){left:52px; top:11px;}
+
+    .musicBox .crank{
+      position:absolute;
+      right: -6px;
+      bottom: 18px;
+      width: 42px;
+      height: 30px;
+    }
+
+    .musicBox .knob{
+      position:absolute;
+      right: 0;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #fff6cc, #c89b2c);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+
+    .musicBox .hinge{
+      position:absolute;
+      left:8px;
+      top:26px;
+      width:8px;
+      height:12px;
+      border-radius:4px;
+      background: linear-gradient(135deg, #d4af37, #9c7c19);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    .musicBox .notes{
+      position:absolute;
+      top:-10px;
+      left:50%;
+      transform: translateX(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      color: #7a4a2d;
+      opacity: 0;
+    }
+
+    .musicBox.on .notes{
+      opacity: 0.85;
+      animation: notesFloat 1.4s ease-in-out infinite;
+    }
+
+    .musicBox.on .arm{
+      animation: crankSpin 2.0s linear infinite;
+    }
+
+    .musicBox.on .roller{
+      animation: rollerPulse 1s ease-in-out infinite;
+    }
+
+    @keyframes crankSpin{
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rollerPulse{
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes notesFloat{
+      0%   { transform: translateX(-50%) translateY(0); }
+      50%  { transform: translateX(-50%) translateY(-8px); }
+      100% { transform: translateX(-50%) translateY(0); }
     }
   </style>
 </head>
-<body>
 
+<body>
   <!-- floating hearts -->
-  <div class="heart" style="left:10%; animation-duration:14s;">🤍</div>
+  <div class="heart" style="left:10%; animation-duration:14s;">🩷</div>
   <div class="heart" style="left:30%; animation-duration:18s;">💗</div>
-  <div class="heart" style="left:55%; animation-duration:16s;">🤍</div>
+  <div class="heart" style="left:55%; animation-duration:16s;">🩷</div>
   <div class="heart" style="left:75%; animation-duration:20s;">💗</div>
-  <div class="heart" style="left:90%; animation-duration:15s;">🤍</div>
+  <div class="heart" style="left:90%; animation-duration:15s;">🩷</div>
 
   <div class="card" id="card">
     <h1>Happy 7 Monthsary, Sayang 🤍</h1>
@@ -187,7 +347,24 @@
     <div class="countdown" id="countdown">3</div>
     <div class="hint" id="hint">Close your eyes for a second… then open 🤍</div>
 
-    <div class="musicBadge" id="musicBadge">♪ music box playing…</div>
+    <!-- Vintage Music Box -->
+    <div class="musicBoxWrap" id="musicBoxWrap">
+      <div class="musicBox" id="musicBox">
+        <div class="lid"></div>
+        <div class="hinge"></div>
+        <div class="base"></div>
+        <div class="roller">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div class="crank">
+          <div class="arm"></div>
+          <div class="knob"></div>
+        </div>
+        <div class="notes">♪ ♫ ♪</div>
+      </div>
+      <div class="musicText" id="musicText">Music box playing…</div>
+    </div>
 
     <!-- Lyrics-style message -->
     <div class="lyrics" id="lyrics">
@@ -202,12 +379,11 @@
     </div>
 
     <div class="ring" id="ring">
-      <!-- ✅ FIXED filename -->
       <img class="glow" src="ring.jpg" alt="Our Ring">
 
       <div class="lyrics" style="display:block;">
         <div class="line">This is my ring reveal for you, my love.</div>
-        <div class="line">I hope you like it 🤍</div>
+        <div class="line">I hope you like it 🩷</div>
         <div class="line">And I already know…</div>
         <div class="line"><b>it will shine even brighter on your beautiful fingers.</b></div>
       </div>
@@ -216,7 +392,6 @@
 
   <!-- Background Music -->
   <audio id="music" loop>
-    <!-- ✅ FIXED filename -->
     <source src="music.mp3" type="audio/mpeg">
   </audio>
 
@@ -227,17 +402,23 @@
       document.getElementById("btn").style.display = "none";
       const cd = document.getElementById("countdown");
       const hint = document.getElementById("hint");
-      const badge = document.getElementById("musicBadge");
       cd.style.display = "block";
 
-      // Start music when countdown starts
+      // Start music when countdown starts (works on iPhone because user tapped button)
       const music = document.getElementById("music");
       music.volume = 0.6;
+
+      // Show + animate vintage music box
+      const wrap = document.getElementById("musicBoxWrap");
+      const box  = document.getElementById("musicBox");
+      const text = document.getElementById("musicText");
+      wrap.style.display = "block";
+
       music.play().then(() => {
-        badge.style.display = "block";
+        box.classList.add("on");
       }).catch(() => {
-        badge.style.display = "block";
-        badge.textContent = "♪ tap again if music doesn’t start";
+        box.classList.add("on");
+        text.textContent = "Tap again if music doesn’t start…";
       });
 
       const timer = setInterval(() => {
@@ -264,11 +445,11 @@
       lines.forEach((line, i) => {
         setTimeout(() => {
           line.classList.add("show");
-          card.scrollTop = card.scrollHeight; // ✅ auto-scroll as lines appear
+          card.scrollTop = card.scrollHeight;
         }, i * 900);
       });
 
-      // after lyrics finish, reveal ring
+      // After lyrics finish, reveal ring
       const totalTime = lines.length * 900 + 800;
       setTimeout(() => {
         const ring = document.getElementById("ring");
@@ -278,15 +459,13 @@
         ringLines.forEach((line, i) => {
           setTimeout(() => {
             line.classList.add("show");
-            card.scrollTop = card.scrollHeight; // ✅ auto-scroll to ring + final lines
+            card.scrollTop = card.scrollHeight;
           }, i * 900);
         });
 
-        // extra final scroll
         setTimeout(() => card.scrollTop = card.scrollHeight, ringLines.length * 900 + 400);
       }, totalTime);
     }
   </script>
-
 </body>
 </html>
